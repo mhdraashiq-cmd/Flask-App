@@ -1,12 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{%block content%}
     <h1>HOME PAGE</h1>
     <h2>{{lang}}</h2>
-</body>
-</html>
+
+    {% if lang == 'python'%}
+         <p>THE LANGUAGE IS PYTHON</p>
+    {%endif%}
+    <p>{{numbers}}</p>
+    <ul>
+        {% for num in numbers %}
+            
+            <li>{{num}}</li>
+
+        {% endfor %}
+    </ul>
+{%endblock%}
