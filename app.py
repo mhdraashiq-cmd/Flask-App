@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return render_template('home.html',lang="python")
+    return render_template('home.html',lang="python",numbers=[1,2,3,4,5])
 
 @app.route('/about')
 def about():
