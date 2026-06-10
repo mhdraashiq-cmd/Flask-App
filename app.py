@@ -19,7 +19,8 @@ def contact(id):
     return render_template('contact.html')
 
 
-
+def menu():
+    pass
 
 
 
