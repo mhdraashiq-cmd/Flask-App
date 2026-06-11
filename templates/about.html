@@ -1,11 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>ABOUT PAGE</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{%import 'macros.html' as element%}
+
+{%block content%}
+
+    {{element.title("ABOUT")}}
+
+    <h3>{{data | lower }}</h3>
+    <h3>{{data | upper }}</h3>
+    <h3>{{data | title }}</h3>
+    <h3>{{data | capitalize }}</h3>
+    <h1>{{num | double}}</h1>
+
+    <div class="card" style="width: 18rem;">
+      <img src="{{url_for('static',filename='images/pic1.jpg')}}" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+        <a href="#" class="btn btn-primary">Go somewhere</a>
+      </div>
+    </div>
+    
+{%endblock%}

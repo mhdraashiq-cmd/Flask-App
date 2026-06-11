@@ -1,8 +1,13 @@
 {% extends 'base.html' %}
 
+{%import 'macros.html' as element%}
+
 {%block content%}
-    <h1>HOME PAGE</h1>
+
+    {{element.title("HOME")}}
     <h2>{{lang}}</h2>
+
+    {% include 'channel.html' %}
 
     {% if lang == 'python'%}
          <p>THE LANGUAGE IS PYTHON</p>
@@ -15,4 +20,6 @@
 
         {% endfor %}
     </ul>
+
+    <img src="{{url_for('static',filename='images/pic1.jpg')}}" alt="WATER">
 {%endblock%}
