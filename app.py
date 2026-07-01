@@ -1,10 +1,12 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for
 from models import db, Details
 from flask_migrate import Migrate
 
 app=Flask(__name__)
 
-app.config['SQLALCHEMY_DATABASE_URI']='mysql+pymysql://root:root@localhost/flask_db'
+app.config['SQLALCHEMY_DATABASE_URI']=os.environ.get('DATABASE_URL',
+                                                     'mysql+pymysql://root:root@localhost/flask_db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS']=False
 
 db.init_app(app)
@@ -52,8 +54,7 @@ def delete_details(id):
     data=Details.query.get(id)
     db.session.delete(data)
     db.session.commit()
-
     return redirect(url_for('list_details'))
 
 if __name__=='__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=5000)
